@@ -68,3 +68,44 @@ html{scroll-padding-block-start:8rem}
 body > header{position:sticky;inset-block-start:0;z-index:30;background:var(--ink)}
 .skip:focus{z-index:50}
 @media(max-width:640px){html{scroll-padding-block-start:8.75rem}}
+
+/* Preview only on request: the account actions remain immediate. */
+.orchard [hidden]{display:none!important}
+.motion-sample{position:relative;min-width:0}
+.motion-sample .art{background-image:linear-gradient(125deg,#ffffff30,transparent 64%),repeating-linear-gradient(90deg,#ffffff19 0 1px,transparent 1px 32px)}
+.motion-sample .art>i{opacity:.68}
+.motion-stage-label{z-index:1;display:grid;justify-items:center;padding:6px 16px;border:1px solid #fff8;background:#1b2236;color:#fdfaf3;text-align:center;line-height:1.05}
+.motion-stage-label b{font-size:clamp(1.6rem,4vw,4rem);letter-spacing:-.08em}
+.motion-stage-label span{margin-top:7px;font-size:.77rem;font-weight:650}
+.preview-control{display:inline-flex;align-items:center;margin-top:9px;padding:7px 12px;background:#f9f7ef;color:#1b2236;border-color:#1b2236;border-radius:3px}
+.preview-control::before{content:"";display:block;border-left:7px solid currentColor;border-block:4px solid transparent;margin-right:8px}
+.preview-control:focus-visible{outline-offset:3px}
+.screen-foot{align-items:center}
+.screen-foot .preview-control{margin:0;border-color:#f9f7ef}
+.motion-settings-note{display:none;max-width:50ch;margin-top:14px;color:#454052}
+.orch-motion-reduced .motion-settings-note{display:block}
+.plan-timeline{list-style:none;margin:20px 0 28px;padding:0;border-left:2px solid #9580af}
+.plan-timeline li{position:relative;padding:6px 3px 9px 21px}
+.plan-timeline li::before{content:"";position:absolute;width:9px;height:9px;left:-6px;top:12px;background:#674a91;border:1px solid #fff;border-radius:50%}
+.plan-timeline time{display:block;font-weight:750;color:#5a3a78}
+.plan-timeline strong{display:block;margin-top:3px}
+@media(prefers-reduced-motion:no-preference){
+ .screen,.orchard .editorial-card{transition:border-color 170ms ease,box-shadow 170ms ease}
+ .screen:focus-within,.orchard .editorial-card:hover{border-color:#9270b5;box-shadow:12px 12px #b89eca60}
+ .orchard .orch-hero h1,.orchard .orch-sub h1{animation:orch-title-in 560ms cubic-bezier(.21,.63,.23,.99) both}
+ .orch-faq details[open]>p{animation:orch-detail-in 180ms ease-out}
+ .motion-sample .art-loop.is-playing>i{animation:signal-loop 3s ease-in-out both}
+ .motion-sample .art-loop.is-playing>i:nth-child(2){animation-duration:2.65s}
+ .motion-sample .art-loop.is-playing>i:nth-child(3){animation-duration:2.3s}
+ .motion-sample .art-overlay.is-playing>i{animation:cut-marks 3s cubic-bezier(.2,.62,.23,1) both}
+ .motion-sample .art-overlay.is-playing>i:nth-child(2){animation-duration:2.7s}
+ .motion-sample .art-overlay.is-playing>i:nth-child(3){animation-duration:2.4s}
+ .motion-sample .art-title.is-playing>i{animation:field-titles 3s cubic-bezier(.2,.62,.23,1) both}
+ .motion-sample .art-title.is-playing .motion-stage-label{animation:orch-caption 3s cubic-bezier(.2,.62,.23,1) both}
+}
+@keyframes orch-title-in{from{translate:0 8px;opacity:.74}to{translate:0 0;opacity:1}}
+@keyframes orch-detail-in{from{opacity:.6}to{opacity:1}}
+@keyframes signal-loop{0%,100%{rotate:0deg;scale:1}50%{rotate:1turn;scale:1.33}}
+@keyframes cut-marks{0%,100%{translate:0 0}22%{translate:-78% 0}56%{translate:72% 0}77%{translate:12% 0}}
+@keyframes field-titles{0%,100%{scale:1 1}24%{scale:.08 1}58%{scale:1.2 1}77%{scale:1 1}}
+@keyframes orch-caption{0%,100%{translate:0 0;opacity:1}24%{translate:0 20%;opacity:0}54%{translate:0 0;opacity:1}}
